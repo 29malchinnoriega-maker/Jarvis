@@ -1,39 +1,102 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#061321"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="JARVIS"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
-<title>JARVIS — Personal AI</title><link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#06111f">
+  <meta name="description" content="JARVIS — your personal AI assistant">
+  <title>JARVIS — Personal AI</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="stars"></div>
-<header><div class="brand"><span class="brandmark">J</span><div><b>J.A.R.V.I.S.</b><small>PERSONAL INTELLIGENCE SYSTEM</small></div></div><div class="status"><i></i> SYSTEM ONLINE</div></header>
-<main>
-<section class="hero">
- <div class="orb-wrap"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="orb"><span>J</span></div><div class="scan"></div></div>
- <div class="eyebrow">STARK-INSPIRED INTERFACE</div><h1>Good to see you.</h1><p class="muted">I'm JARVIS. What can I help you with?</p>
- <div class="statusline"><span class="pulse"></span><span id="state">READY</span><span class="sep">|</span><span id="clock">--:--:--</span></div>
-</section>
-<section class="panel assistant">
- <div class="panelhead"><div><span class="eyebrow">INTERFACE</span><h2>Conversation</h2></div><button class="ghost" id="clear">CLEAR</button></div>
- <div id="messages" class="messages"><div class="msg jarvis"><label>JARVIS</label><p>Systems are ready. You can type a message or use the microphone. Add your AI API key in Settings to enable AI-powered replies.</p></div></div>
- <div class="composer"><textarea id="prompt" rows="1" placeholder="Ask JARVIS anything…"></textarea><button id="mic" class="iconbtn" aria-label="Start voice input" title="Voice input">🎙</button><button id="send" class="send">SEND ↗</button></div>
- <div class="tiny">Voice input depends on browser support. Spoken replies can be switched on below.</div>
-</section>
-<div class="grid">
- <section class="panel"><div class="panelhead"><div><span class="eyebrow">PERSONAL ORGANISATION</span><h2>Reminders</h2></div><span class="chip">LOCAL</span></div>
- <form id="reminderForm" class="inlineform"><input id="reminderText" placeholder="What should I remind you?" required><input id="reminderTime" type="datetime-local" required><button class="send">ADD</button></form><div id="reminders" class="reminders"><p class="muted">No reminders yet.</p></div></section>
- <section class="panel"><div class="panelhead"><div><span class="eyebrow">QUICK ACCESS</span><h2>Daily tools</h2></div></div>
- <div class="tools"><button data-prompt="Help me plan my day with a realistic schedule.">▦ <span>Plan my day</span></button><button data-prompt="Help me revise a GCSE topic. Ask me which subject and topic first.">⌁ <span>Revision help</span></button><button data-prompt="Give me a concise general knowledge fact.">◈ <span>Daily knowledge</span></button><button id="weather">☼ <span>Weather</span></button></div></section>
-</div>
-<section class="panel settings"><div class="panelhead"><div><span class="eyebrow">CONFIGURATION</span><h2>System settings</h2></div><span class="chip">ON THIS DEVICE</span></div>
- <label class="field">Gemini API key <input id="apiKey" type="password" autocomplete="off" placeholder="Paste your API key here"></label>
- <p class="tiny">Optional. The key is stored only in this browser's local storage. For a public/shared website, a secure server-side proxy is safer; never publish a key in website source. Free-tier availability and limits depend on Google's current terms.</p>
- <div class="settingrow"><label for="speak">Speak replies aloud</label><input type="checkbox" id="speak" checked></div>
- <div class="settingrow"><label for="remember">Remember preferences on this device</label><input type="checkbox" id="remember" checked></div>
- <button class="send" id="save">SAVE SETTINGS</button>
-</section>
-<footer>JARVIS // PERSONAL ASSISTANT <span>Designed for your device</span></footer>
-</main><script src="app.js"></script>
-</body></html>
+  <div class="scanlines"></div>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">J</div><div><strong>J.A.R.V.I.S.</strong><small>PERSONAL ASSISTANT</small></div></div>
+    <div class="status"><span class="pulse"></span><span id="systemStatus">SYSTEM ONLINE</span><button id="settingsOpen" class="icon-btn" aria-label="Settings">⚙</button></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero-panel panel">
+      <div class="hero-copy">
+        <div class="eyebrow">STARK-STYLE INTERFACE <span>•</span> PERSONAL AI</div>
+        <h1>Good <span id="greeting">evening</span>.</h1>
+        <p>At your service. What shall we work on?</p>
+        <div class="hero-actions">
+          <button class="primary-btn" id="focusChat">START CONVERSATION <span>↗</span></button>
+          <button class="secondary-btn" id="voiceHero">◉ VOICE MODE</button>
+        </div>
+      </div>
+      <div class="reactor" aria-label="Animated reactor">
+        <div class="reactor-ring ring-a"></div><div class="reactor-ring ring-b"></div>
+        <div class="reactor-core"><span>J</span></div>
+        <div class="reactor-label">CORE ONLINE</div>
+      </div>
+      <div class="corner corner-a"></div><div class="corner corner-b"></div>
+    </section>
+
+    <section class="dashboard-grid">
+      <section class="panel chat-panel" id="chatPanel">
+        <div class="panel-head"><div><span class="eyebrow">NEURAL LINK</span><h2>Conversation</h2></div><span class="live-tag"><i></i> LIVE</span></div>
+        <div id="chatLog" class="chat-log" aria-live="polite">
+          <div class="message assistant"><div class="avatar">J</div><div class="bubble"><b>JARVIS</b><p>Systems ready. Connect the AI brain in Settings to enable intelligent conversations. Voice, reminders, memory and weather can be used here.</p></div></div>
+        </div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" autocomplete="off" maxlength="1500" placeholder="Ask JARVIS anything…" aria-label="Message JARVIS">
+          <button class="send-btn" type="submit" aria-label="Send">➤</button>
+        </form>
+        <div class="chat-tools"><button id="micBtn" class="tool-btn">◉ Speak</button><button id="clearChat" class="tool-btn">Clear chat</button><span id="voiceStatus">Voice ready when supported</span></div>
+      </section>
+
+      <section class="panel weather-panel">
+        <div class="panel-head"><div><span class="eyebrow">ENVIRONMENT</span><h2>Weather</h2></div><span class="mini-icon">◌</span></div>
+        <div class="weather-main"><div><div id="weatherTemp" class="temperature">--°</div><div id="weatherDesc" class="muted">Waiting for location</div></div><div id="weatherIcon" class="weather-icon">☀</div></div>
+        <div class="weather-meta"><span id="weatherPlace">Location not set</span><span id="weatherWind">Wind --</span></div>
+        <button id="weatherBtn" class="secondary-btn full">GET LOCAL WEATHER</button>
+        <p class="tiny-note">Uses your device location only after you allow it.</p>
+      </section>
+
+      <section class="panel planner-panel">
+        <div class="panel-head"><div><span class="eyebrow">MISSION CONTROL</span><h2>Daily planner</h2></div><span class="date-chip" id="todayDate"></span></div>
+        <form id="taskForm" class="inline-form"><input id="taskInput" maxlength="100" placeholder="Add a task…"><button class="small-add" type="submit">+</button></form>
+        <ul id="taskList" class="task-list"></ul>
+        <div class="progress-line"><span id="taskProgress"></span></div><div id="taskCount" class="tiny-note">0 tasks completed</div>
+      </section>
+
+      <section class="panel reminder-panel">
+        <div class="panel-head"><div><span class="eyebrow">ALERT SYSTEM</span><h2>Reminders</h2></div><span class="mini-icon">◷</span></div>
+        <form id="reminderForm" class="reminder-form">
+          <input id="reminderText" maxlength="100" placeholder="What should I remind you?">
+          <input id="reminderTime" type="datetime-local" aria-label="Reminder date and time" required>
+          <button type="submit" class="secondary-btn full">SET REMINDER</button>
+        </form>
+        <ul id="reminderList" class="reminder-list"></ul>
+        <p class="tiny-note">Alerts are checked while JARVIS is open. iPhone may pause background reminders.</p>
+      </section>
+    </section>
+
+    <section class="panel memory-panel">
+      <div class="panel-head"><div><span class="eyebrow">PERSONAL PROFILE</span><h2>Memory bank</h2></div><span class="memory-lock">LOCAL DEVICE</span></div>
+      <p class="muted">Save preferences that help JARVIS tailor replies. They stay in this browser on this device.</p>
+      <div class="memory-row"><input id="memoryInput" maxlength="500" placeholder="e.g. Explain school topics step by step; use concise answers…"><button id="saveMemory" class="secondary-btn">SAVE</button></div>
+      <div id="memorySaved" class="tiny-note"></div>
+    </section>
+
+    <footer><span>JARVIS SYSTEMS</span><span>VOICE • MEMORY • PLANNING • WEATHER</span><span id="clock"></span></footer>
+  </main>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form>
+    <div class="eyebrow">SYSTEM CONFIGURATION</div><h2>Settings</h2>
+    <label class="setting-label">AI Worker URL <small>Paste your Cloudflare Worker address after setup.</small></label>
+    <input id="workerUrl" class="setting-input" type="url" placeholder="https://your-worker.your-subdomain.workers.dev">
+    <button id="saveSettings" class="primary-btn full">SAVE CONNECTION</button>
+    <div class="settings-divider"></div>
+    <label class="toggle-row"><span><b>Speak replies aloud</b><small>Uses your iPhone's built-in speech voice.</small></span><input id="speakToggle" type="checkbox" checked></label>
+    <label class="toggle-row"><span><b>Voice auto-send</b><small>Send recognised speech automatically.</small></span><input id="autoSendToggle" type="checkbox" checked></label>
+    <p class="tiny-note">Never put an AI API key in this website or its public GitHub files. The secure setup stores it in a server-side secret.</p>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
