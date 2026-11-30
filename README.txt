@@ -49,3 +49,7 @@ Official references:
 - This is a personal project, not a hardened multi-user service. Do not publish personal data or API keys.
 - The website cannot guarantee background alarms on iPhone. For reliable alerts while closed, use iPhone Reminders/Calendar.
 - No service is truly unlimited or guaranteed free. Check current provider quotas and terms.
+
+
+## Voice interface update
+The conversation screen now has a voice status console and animated listening/speaking indicators. Browser speech recognition is not available in every iPhone browser build. If JARVIS reports that voice input is unavailable, tap the microphone on the iPhone keyboard to dictate into the message field; spoken replies use iOS speech synthesis when supported.

@@ -46,7 +46,12 @@
           <input id="chatInput" autocomplete="off" maxlength="1500" placeholder="Ask JARVIS anything…" aria-label="Message JARVIS">
           <button class="send-btn" type="submit" aria-label="Send">➤</button>
         </form>
-        <div class="chat-tools"><button id="micBtn" class="tool-btn">◉ Speak</button><button id="clearChat" class="tool-btn">Clear chat</button><span id="voiceStatus">Voice ready when supported</span></div>
+        <div class="voice-console" id="voiceConsole">
+          <div class="voice-orb" id="voiceOrb"><span>J</span></div>
+          <div class="voice-copy"><b id="voiceTitle">VOICE SYSTEM STANDBY</b><small id="voiceStatus">Tap Speak to start a voice session</small></div>
+          <div class="voice-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="chat-tools"><button id="micBtn" class="tool-btn">◉ Speak</button><button id="clearChat" class="tool-btn">Clear chat</button><span id="voiceSupport">Voice availability depends on your browser</span></div>
       </section>
 
       <section class="panel weather-panel">
