@@ -1,32 +1,62 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07111d"><title>JARVIS AI</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
-</head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07121d">
+<title>J.A.R.V.I.S. — Personal Assistant</title>
+<style>
+:root{--bg:#06111b;--panel:#0b1c29;--cyan:#56d9ef;--text:#e9f7fb;--muted:#91aab7;--line:#1e4659}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#123a50 0%,#06111b 55%);color:var(--text);font:15px/1.5 system-ui,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line);background:#06111bd9;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;gap:12px;align-items:center}.reactor{width:38px;height:38px;border:2px solid var(--cyan);border-radius:50%;box-shadow:0 0 18px #36c7e688,inset 0 0 12px #36c7e655;display:grid;place-items:center;color:var(--cyan);font-weight:800}
+h1{font-size:17px;letter-spacing:3px;margin:0}.sub{font-size:11px;color:var(--muted);letter-spacing:2px}.status{font-size:12px;color:#7ce6bd}
+main{max-width:1200px;margin:auto;padding:24px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,.8fr);gap:20px}
+.panel{background:linear-gradient(145deg,#0d2231ed,#091824f2);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px #0004;overflow:hidden}
+.panelhead{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panelhead h2{font-size:13px;letter-spacing:2px;margin:0;color:var(--cyan)}
+.chat{height:min(58vh,570px);min-height:360px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:88%;padding:12px 15px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere}.assistant{align-self:flex-start;background:#102b3b;border:1px solid #1c5269}.user{align-self:flex-end;background:#124b63;border:1px solid #287d9b}.msg small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;margin-bottom:5px}
+.composer{padding:14px;border-top:1px solid var(--line);display:flex;gap:9px}.composer textarea{flex:1;resize:vertical;min-height:48px;max-height:130px;background:#06131e;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+button{background:linear-gradient(135deg,#147fa4,#15536e);color:white;border:1px solid #3298b7;border-radius:9px;padding:10px 14px;font-weight:650;cursor:pointer}button:hover{filter:brightness(1.15)}button.secondary{background:#102534;border-color:var(--line);color:#cce7ef}button.danger{background:#49232b;border-color:#80404b}
+.side{display:flex;flex-direction:column;gap:16px}.content{padding:16px}.label{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;margin:12px 0 6px}input,select{width:100%;background:#06131e;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.smallbtn{padding:8px 10px;font-size:12px}.item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #1b3949}.itemtext{min-width:0;overflow-wrap:anywhere}.muted{color:var(--muted);font-size:12px}.empty{color:var(--muted);font-size:13px;padding:8px 0}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.footer{text-align:center;color:#688795;font-size:11px;padding:0 20px 22px}.typing{color:var(--cyan);font-size:13px}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:12px}.chat{height:48vh;min-height:300px}header{padding:14px}.msg{max-width:96%}}
+</style></head>
 <body>
-<main class="app">
-<header><div class="brand"><span class="arc"></span><div><b>J.A.R.V.I.S.</b><small>PERSONAL INTELLIGENCE SYSTEM</small></div></div><span class="online"><i></i> READY</span></header>
-<section class="intro"><p class="eyebrow">ASSISTANT CORE</p><h1>How can I help?</h1><p>Conversation · Voice · Reminders · Memory</p></section>
-<section class="voice-card">
-  <div class="orb-wrap"><button id="voiceBtn" class="orb" aria-label="Start voice conversation"><span>🎙</span></button></div>
-  <b id="voiceStatus">Tap to speak to JARVIS</b><small>Voice input depends on browser support. Spoken replies use your device's speech engine.</small>
-</section>
-<section class="card">
-  <div class="card-title"><div><p class="eyebrow">LIVE SESSION</p><h2>Conversation</h2></div><button id="clearChat" class="subtle">Clear</button></div>
-  <div id="chat" class="chat" aria-live="polite"><article class="bubble bot"><b>JARVIS</b><p>Good day. My local assistant core is active. I can chat, remember details you choose to save, and help manage reminders. I don't have a connected cloud language model in this version.</p></article></div>
-  <form id="chatForm"><input id="message" placeholder="Message JARVIS…" autocomplete="off" aria-label="Message JARVIS"><button>SEND</button></form>
-</section>
-<section class="grid">
-  <section class="card"><div class="card-title"><div><p class="eyebrow">TASK MANAGEMENT</p><h2>Reminders</h2></div></div>
-    <form id="reminderForm" class="stack"><input id="reminderText" placeholder="What should I remind you about?" required><input id="reminderTime" type="datetime-local" required><button>Add reminder</button></form><div id="reminders" class="items"></div>
-  </section>
-  <section class="card"><div class="card-title"><div><p class="eyebrow">PERSONAL CONTEXT</p><h2>Memory file</h2></div></div>
-    <p class="muted">Memory is stored on this device in your browser. Export a JSON backup to keep it or move it to another device.</p>
-    <input id="memoryInput" placeholder="A detail to remember…"><button id="saveMemory">Save memory</button><div id="memories" class="items"></div>
-    <div class="actions"><button id="exportMemory" class="secondary">Export memory.json</button><label class="file-btn">Import memory.json<input id="importMemory" type="file" accept="application/json"></label></div>
-  </section>
-</section>
-<footer>JARVIS LOCAL CORE · YOUR DATA STAYS IN THIS BROWSER UNLESS YOU EXPORT IT</footer>
-</main><script src="app.js"></script>
-</body></html>
+<header><div class="brand"><div class="reactor">J</div><div><h1>J.A.R.V.I.S.</h1><div class="sub">PERSONAL INTELLIGENCE SYSTEM</div></div></div><div class="status" id="status">● SYSTEM ONLINE</div></header>
+<main>
+<section class="panel"><div class="panelhead"><h2>CONVERSATION</h2><button class="secondary smallbtn" id="clearChat">Clear chat</button></div>
+<div class="chat" id="chat"><div class="msg assistant"><small>JARVIS</small>Good evening. JARVIS is online. How may I assist you?</div></div>
+<div class="composer"><textarea id="prompt" placeholder="Speak or type a message…"></textarea><button id="send">Send</button></div></section>
+<aside class="side">
+<section class="panel"><div class="panelhead"><h2>VOICE SYSTEM</h2></div><div class="content"><label class="label" for="voice">AVAILABLE VOICE</label><select id="voice"></select><div class="tools"><button id="testVoice" class="secondary">Test voice</button><button id="listen" class="secondary">Start listening</button></div><label class="label" for="rate">SPEAKING RATE</label><input id="rate" type="range" min=".75" max="1.2" step=".05" value=".95"><div class="muted">British English voices are prioritised when your device provides them.</div></div></section>
+<section class="panel"><div class="panelhead"><h2>PERSONAL MEMORY</h2></div><div class="content"><label class="label" for="memory">SAVE A MEMORY OR PREFERENCE</label><div class="row"><input id="memory" placeholder="e.g. Preferred name"><button id="saveMemory" class="smallbtn">Save</button></div><div id="memories"></div><div class="tools"><button class="secondary smallbtn" id="clearMemories">Clear memory</button></div></div></section>
+<section class="panel"><div class="panelhead"><h2>REMINDERS</h2></div><div class="content"><label class="label" for="reminderText">REMINDER</label><input id="reminderText" placeholder="What should I remind you about?"><label class="label" for="reminderTime">DATE AND TIME</label><input id="reminderTime" type="datetime-local"><div class="tools"><button id="addReminder">Add reminder</button></div><div id="reminders"></div></div></section>
+<section class="panel"><div class="panelhead"><h2>AI CONNECTION</h2></div><div class="content"><label class="label" for="apiEndpoint">YOUR SECURE BACKEND URL</label><input id="apiEndpoint" placeholder="https://your-backend.example.com/api/chat"><div class="tools"><button id="saveEndpoint">Save connection</button><button class="secondary" id="testConnection">Test</button></div><div class="muted" id="aiState">Not connected. Add your deployed backend URL.</div><div class="muted">Do not paste an API key here. GitHub Pages is static hosting; the AI key must stay on a separate secure backend.</div></div></section>
+</aside></main><div class="footer">JARVIS GITHUB PAGES EDITION · Browser memory and reminders · Secure AI requires a backend endpoint</div>
+<script>
+const $=id=>document.getElementById(id),get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let history=[],memories=get('jarvis_memories',[]),reminders=get('jarvis_reminders',[]),endpoint=localStorage.getItem('jarvis_endpoint')||'';
+$('apiEndpoint').value=endpoint;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function addMessage(role,text){let el=document.createElement('div');el.className='msg '+role;el.innerHTML='<small>'+(role==='user'?'YOU':'JARVIS')+'</small>'+esc(text);$('chat').appendChild(el);$('chat').scrollTop=$('chat').scrollHeight;}
+async function send(){let text=$('prompt').value.trim();if(!text)return;$('prompt').value='';addMessage('user',text);history.push({role:'user',content:text});$('status').textContent='● THINKING';$('send').disabled=true;let typing=document.createElement('div');typing.className='typing';typing.textContent='JARVIS is considering your request…';$('chat').appendChild(typing);
+try{if(!endpoint)throw Error('AI backend is not connected yet. Deploy a secure backend and save its URL in AI Connection.');let r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-24),memories})}),data=await r.json();if(!r.ok)throw Error(data.error||'AI service error');let answer=data.reply||data.choices?.[0]?.message?.content||'No response received.';typing.remove();history.push({role:'assistant',content:answer});addMessage('assistant',answer);speak(answer);}
+catch(e){typing.remove();addMessage('assistant','I cannot reach the AI brain yet. '+e.message);}
+finally{$('status').textContent='● SYSTEM ONLINE';$('send').disabled=false;$('prompt').focus();}}
+$('send').onclick=send;$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+$('clearChat').onclick=()=>{history=[];$('chat').innerHTML='';addMessage('assistant','Conversation cleared. I am ready for your next request.');};
+$('saveEndpoint').onclick=()=>{endpoint=$('apiEndpoint').value.trim();localStorage.setItem('jarvis_endpoint',endpoint);$('aiState').textContent=endpoint?'Backend URL saved. Use Test to check it.':'No backend configured.';};
+$('testConnection').onclick=async()=>{endpoint=$('apiEndpoint').value.trim();if(!endpoint){$('aiState').textContent='Enter your backend URL first.';return;}try{let r=await fetch(endpoint,{method:'OPTIONS'});$('aiState').textContent='Endpoint responded (HTTP '+r.status+'). Try sending a message.';}catch(e){$('aiState').textContent='Could not reach endpoint. Check URL and CORS settings.';}};
+function renderMemories(){let box=$('memories');box.innerHTML='';if(!memories.length){box.innerHTML='<div class="empty">No saved memories yet.</div>';return;}memories.forEach((m,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML='<div class="itemtext">'+esc(m)+'</div><button class="danger smallbtn" data-i="'+i+'">Delete</button>';box.appendChild(d);});box.querySelectorAll('button').forEach(b=>b.onclick=()=>{memories.splice(+b.dataset.i,1);set('jarvis_memories',memories);renderMemories();});}
+$('saveMemory').onclick=()=>{let v=$('memory').value.trim();if(!v)return;memories.push(v);set('jarvis_memories',memories);$('memory').value='';renderMemories();};
+$('clearMemories').onclick=()=>{if(confirm('Delete all saved memories on this browser?')){memories=[];set('jarvis_memories',memories);renderMemories();}};
+function renderReminders(){let box=$('reminders');box.innerHTML='';if(!reminders.length){box.innerHTML='<div class="empty">No reminders set.</div>';return;}reminders.forEach((r,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML='<div class="itemtext">'+esc(r.text)+'<div class="muted">'+new Date(r.time).toLocaleString()+(r.done?' · Done':'')+'</div></div><button class="danger smallbtn" data-i="'+i+'">Delete</button>';box.appendChild(d);});box.querySelectorAll('button').forEach(b=>b.onclick=()=>{reminders.splice(+b.dataset.i,1);set('jarvis_reminders',reminders);renderReminders();});}
+$('addReminder').onclick=()=>{let text=$('reminderText').value.trim(),time=$('reminderTime').value;if(!text||!time){alert('Please enter a reminder and date/time.');return;}reminders.push({text,time:new Date(time).toISOString(),done:false});set('jarvis_reminders',reminders);$('reminderText').value='';renderReminders();};
+function checkReminders(){reminders.forEach(r=>{if(!r.done&&new Date(r.time).getTime()<=Date.now()){r.done=true;set('jarvis_reminders',reminders);alert('JARVIS reminder: '+r.text);speak('Reminder. '+r.text);}});}
+function populateVoices(){let voices=speechSynthesis.getVoices(),sel=$('voice');sel.innerHTML='';voices.sort((a,b)=>Number(/en-GB/i.test(b.lang))-Number(/en-GB/i.test(a.lang)));voices.forEach(v=>{let o=document.createElement('option');o.value=speechSynthesis.getVoices().indexOf(v);o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o);});}
+if('speechSynthesis'in window){populateVoices();speechSynthesis.onvoiceschanged=populateVoices;}
+function speak(text){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text),v=speechSynthesis.getVoices()[Number($('voice').value)];if(v)u.voice=v;u.rate=Number($('rate').value);u.lang='en-GB';speechSynthesis.speak(u);}
+$('testVoice').onclick=()=>speak('Good evening. All systems are functioning normally. How may I assist you?');
+$('listen').onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Speech recognition is not supported by this browser. Typed chat and voice playback remain available.');return;}let rec=new SR();rec.lang='en-GB';rec.interimResults=false;rec.onresult=e=>{$('prompt').value=e.results[0][0].transcript;send();};rec.onerror=()=>alert('Voice recognition was unavailable.');rec.start();$('listen').textContent='Listening…';rec.onend=()=>$('listen').textContent='Start listening';};
+renderMemories();renderReminders();if(endpoint)$('aiState').textContent='Backend URL saved. Test the connection.';setInterval(checkReminders,15000);
+</script></body></html>
